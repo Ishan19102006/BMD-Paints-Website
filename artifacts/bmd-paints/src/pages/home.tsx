@@ -3,7 +3,6 @@ import { Link } from "wouter";
 import { ArrowRight, ShieldCheck, Zap, Palette, ChevronRight, CheckCircle2, Star, Award, TrendingUp } from "lucide-react";
 import { RAL_COLORS } from "@/lib/colors";
 import { useRef, useEffect, useState } from "react";
-import { FluidBackground } from "@/components/fluid-background";
 
 const FEATURED_COLORS = [
   "RAL 3020",
@@ -74,8 +73,17 @@ export function Home() {
         ref={heroRef}
         className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#0D0F1A]"
       >
-        {/* Fluid paint animation */}
-        <FluidBackground />
+        {/* Video background */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+          src={`${import.meta.env.BASE_URL}hero-bg.mp4`}
+        />
+        {/* Dark overlay to keep text legible */}
+        <div className="absolute inset-0 bg-black/50 pointer-events-none" />
 
         {/* Floating color particles */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
