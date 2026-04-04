@@ -130,10 +130,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div>
             <h4 className="font-display font-semibold mb-6 text-white">Contact</h4>
             <ul className="space-y-3 text-sm text-white/60">
-              <li>123 Industrial Estate, Phase II</li>
-              <li>Mumbai, Maharashtra 400001</li>
+              <li>G-64, MIDC, Ambad</li>
+              <li>Nashik, Maharashtra - 422010</li>
               <li className="pt-2">info@bmdpaints.com</li>
-              <li>+91 98765 43210</li>
+              <li>+91 9607942087</li>
             </ul>
           </div>
         </div>
