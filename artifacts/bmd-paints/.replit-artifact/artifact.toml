@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "BMD Powder Paints"
+version = "1.0.0"
+id = "artifacts/bmd-paints"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20096
+
+[services.development]
+run = "pnpm --filter @workspace/bmd-paints run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bmd-paints", "run", "build" ]
+publicDir = "artifacts/bmd-paints/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20096"
+BASE_PATH = "/"
