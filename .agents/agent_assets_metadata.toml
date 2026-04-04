@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "x3KKUoSGSyLrYj8h8VPu7"
+uri = "file://bmd-paints-website.tar.gz"
+type = "unspecified"
+title = "BMD Powder Paints Website"
