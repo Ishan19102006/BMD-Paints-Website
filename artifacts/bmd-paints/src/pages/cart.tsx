@@ -5,31 +5,32 @@ import { useState } from "react";
 import { CheckoutModal } from "@/components/checkout-modal";
 
 export function CartPage() {
-  const { items, removeItem, updateQuantity, total } = useCart();
+  const { items, removeItem, updateQuantity } = useCart();
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const total = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const gst = Math.round(total * 0.18);
   const grandTotal = total + gst;
-
-  if (items.length === 0) {
-    return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center bg-background px-4">
-        <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-6">
-          <ShoppingBag className="w-10 h-10 text-muted-foreground" />
-        </div>
-        <h2 className="text-3xl font-display font-bold text-primary mb-4">Your cart is empty</h2>
-        <p className="text-muted-foreground mb-8 text-center max-w-md">
-          Looks like you haven't added any powder coating products or colors yet.
-        </p>
-        <Link href="/products" className="px-8 py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-colors">
-          Browse Products
-        </Link>
-      </div>
-    );
-  }
 
   return (
     <>
       <CheckoutModal open={checkoutOpen} onClose={() => setCheckoutOpen(false)} />
+
+      {items.length === 0 && (
+        <div className="min-h-[70vh] flex flex-col items-center justify-center bg-background px-4">
+          <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-6">
+            <ShoppingBag className="w-10 h-10 text-muted-foreground" />
+          </div>
+          <h2 className="text-3xl font-display font-bold text-primary mb-4">Your cart is empty</h2>
+          <p className="text-muted-foreground mb-8 text-center max-w-md">
+            Looks like you haven't added any powder coating products or colors yet.
+          </p>
+          <Link href="/colors" className="px-8 py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-colors">
+            Browse Colors
+          </Link>
+        </div>
+      )}
+
+      {items.length > 0 && (
 
       <div className="min-h-screen bg-background py-12">
         <div className="container mx-auto px-4 max-w-6xl">
@@ -147,6 +148,7 @@ export function CartPage() {
           </div>
         </div>
       </div>
+      )}
     </>
   );
 }
