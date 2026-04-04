@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { ShoppingCart, Menu, X, Paintbrush } from "lucide-react";
+import { ShoppingCart, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/hooks/use-cart";
 import { motion, AnimatePresence } from "framer-motion";
@@ -22,14 +22,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-background font-sans text-foreground">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
         <div className="container mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-accent-foreground group-hover:scale-105 transition-transform duration-300">
-              <Paintbrush className="w-5 h-5" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-display font-bold text-xl leading-none tracking-tight text-primary">BMD</span>
-              <span className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground">Powder Paints</span>
-            </div>
+          <Link href="/" className="group">
+            <img
+              src={`${import.meta.env.BASE_URL}logo.jpeg`}
+              alt="BMD Powder Paints"
+              className="h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -106,14 +104,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <footer className="bg-primary text-primary-foreground py-16 border-t border-sidebar-border mt-auto">
         <div className="container mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
           <div className="col-span-1 md:col-span-2">
-            <Link href="/" className="flex items-center gap-2 group mb-6 inline-flex">
-              <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-accent-foreground">
-                <Paintbrush className="w-5 h-5" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display font-bold text-xl leading-none tracking-tight text-white">BMD</span>
-                <span className="text-[10px] font-semibold tracking-widest uppercase text-white/70">Powder Paints</span>
-              </div>
+            <Link href="/" className="inline-flex mb-6">
+              <img
+                src={`${import.meta.env.BASE_URL}logo.jpeg`}
+                alt="BMD Powder Paints"
+                className="h-14 w-auto object-contain rounded-lg bg-white px-2 py-1"
+              />
             </Link>
             <p className="text-white/60 max-w-sm text-sm leading-relaxed">
               India's premium powder coating solution for metals. Engineered for durability, built for beauty. Elevating industrial craftsmanship with vibrant color science.
