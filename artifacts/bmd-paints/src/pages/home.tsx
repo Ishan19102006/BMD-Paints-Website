@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, ShieldCheck, Zap, Palette, ChevronRight, CheckCircle2, Star, Award, TrendingUp } from "lucide-react";
+import { ArrowRight, ChevronRight, CheckCircle2, Star, Award, TrendingUp } from "lucide-react";
 import { RAL_COLORS } from "@/lib/colors";
 import { useRef, useEffect, useState } from "react";
 
@@ -221,89 +221,6 @@ export function Home() {
         </motion.div>
       </section>
 
-
-      {/* ── COLOR SHOWCASE BAND ── */}
-      <div className="relative h-3 overflow-hidden">
-        <motion.div
-          className="flex h-full"
-          animate={{ x: [0, -2000] }}
-          transition={{ duration: 20, ease: "linear", repeat: Infinity }}
-        >
-          {[...RAL_COLORS, ...RAL_COLORS].map((c, i) => (
-            <div key={i} className="flex-shrink-0 h-full" style={{ width: 24, backgroundColor: c.hex }} />
-          ))}
-        </motion.div>
-      </div>
-
-      {/* ── WHY BMD ── */}
-      <section className="py-32 bg-[#F7F8FA] relative overflow-hidden">
-        <div className="absolute -right-40 -top-40 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="container mx-auto px-4 relative">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="text-center max-w-3xl mx-auto mb-20"
-          >
-            <span className="text-accent text-xs font-bold tracking-widest uppercase mb-4 block">Why Choose BMD</span>
-            <h2 className="text-3xl md:text-5xl font-display font-black text-primary mb-6 leading-tight">
-              The Science of Perfect Protection
-            </h2>
-            <p className="text-muted-foreground text-lg leading-relaxed">
-              Our powder coatings aren't just paint. They are molecular armor engineered to bond with metal — resisting corrosion, UV rays, and extreme industrial wear.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                icon: ShieldCheck,
-                title: "Maximum Durability",
-                desc: "Resistant to chipping, scratching, and fading. Engineered to withstand harsh industrial environments for 15+ years.",
-                color: "from-red-500 to-red-700",
-                bg: "bg-red-50",
-              },
-              {
-                icon: Palette,
-                title: "Vibrant Consistency",
-                desc: "Exact RAL matching across every batch — your brand colors stay perfectly consistent from the first coat to the last.",
-                color: "from-blue-500 to-blue-700",
-                bg: "bg-blue-50",
-              },
-              {
-                icon: Zap,
-                title: "Eco-Friendly Process",
-                desc: "Zero VOCs, no harmful solvents. Nearly 100% of overspray is recyclable. Responsible chemistry for a better future.",
-                color: "from-green-500 to-green-700",
-                bg: "bg-green-50",
-              },
-            ].map((feature, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ delay: i * 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="bg-white border border-border rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 group relative overflow-hidden"
-              >
-                <motion.div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ background: "radial-gradient(circle at 50% 0%, rgba(204,6,5,0.04), transparent 70%)" }}
-                />
-                <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-gradient-to-br ${feature.color}`}>
-                  <feature.icon className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-xl font-display font-bold text-primary mb-3">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed text-sm">{feature.desc}</p>
-
-                <div className="mt-6 h-0.5 w-0 bg-accent group-hover:w-full transition-all duration-500 ease-out" />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── FEATURED COLORS ── */}
       <section className="py-24 bg-primary text-white overflow-hidden">
