@@ -295,8 +295,11 @@ export function Home() {
       </section>
 
       {/* ── FINISHES ── */}
-      <section className="py-32 bg-white">
-        <div className="container mx-auto px-4">
+      <section className="py-32 bg-[#0D0F1A] text-white relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none"
+          style={{ backgroundImage: "radial-gradient(ellipse 80% 50% at 50% 50%, rgba(204,6,5,0.08), transparent)" }}
+        />
+        <div className="container mx-auto px-4 relative">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -305,10 +308,10 @@ export function Home() {
             className="text-center max-w-3xl mx-auto mb-20"
           >
             <span className="text-accent text-xs font-bold tracking-widest uppercase mb-4 block">Our Products</span>
-            <h2 className="text-3xl md:text-5xl font-display font-black text-primary mb-6 leading-tight">
+            <h2 className="text-3xl md:text-5xl font-display font-black text-white mb-6 leading-tight">
               Finishes for Every Application
             </h2>
-            <p className="text-muted-foreground text-lg">
+            <p className="text-white/60 text-lg">
               From architectural facades to automotive parts — the precise chemical formulation for your needs.
             </p>
           </motion.div>
@@ -337,7 +340,7 @@ export function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15, duration: 0.7 }}
                 whileHover={{ y: -4 }}
-                className="bg-[#F7F8FA] p-8 md:p-12 rounded-2xl border border-border shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white/5 p-8 md:p-12 rounded-2xl border border-white/10 shadow-sm hover:shadow-lg hover:bg-white/8 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <span
@@ -346,8 +349,8 @@ export function Home() {
                   >
                     {prod.tag}
                   </span>
-                  <h3 className="text-2xl font-display font-black text-primary mb-4">{prod.title}</h3>
-                  <p className="text-muted-foreground mb-8 leading-relaxed">{prod.desc}</p>
+                  <h3 className="text-2xl font-display font-black text-white mb-4">{prod.title}</h3>
+                  <p className="text-white/60 mb-8 leading-relaxed">{prod.desc}</p>
                   <ul className="space-y-2.5 mb-8">
                     {prod.features.map((feat, j) => (
                       <motion.li
@@ -356,7 +359,7 @@ export function Home() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: j * 0.08 + i * 0.1 + 0.3 }}
-                        className="flex items-center gap-3 text-sm font-medium text-primary/80"
+                        className="flex items-center gap-3 text-sm font-medium text-white/80"
                       >
                         <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0" /> {feat}
                       </motion.li>
