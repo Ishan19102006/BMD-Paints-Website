@@ -1,7 +1,8 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { ArrowRight, Star, Award, TrendingUp } from "lucide-react";
 import { useRef } from "react";
+import { useApp } from "@/hooks/use-app";
 
 function FloatingParticle({ color, index }: { color: string; index: number }) {
   const randomX = (Math.random() - 0.5) * 200;
@@ -47,6 +48,13 @@ export function Home() {
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const unlockNav = useApp((state) => state.unlockNav);
+  const [, navigate] = useLocation();
+
+  const handleBMDPowder = () => {
+    unlockNav();
+    navigate("/colors");
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -103,12 +111,15 @@ export function Home() {
             </span>
           </motion.div>
 
-          {/* Main headline */}
+          {/* Main headline — golden gradient matching logo */}
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[clamp(2.8rem,8vw,6.5rem)] font-display font-black text-white leading-[1.05] tracking-tight mb-4"
+            className="text-[clamp(2.8rem,8vw,6.5rem)] font-display font-black text-transparent bg-clip-text leading-[1.05] tracking-tight mb-4"
+            style={{
+              backgroundImage: "linear-gradient(135deg, #7B5C00 0%, #D4A017 25%, #F5D060 50%, #D4A017 75%, #7B5C00 100%)",
+            }}
           >
             BMD POWDER PAINTS
           </motion.h1>
@@ -130,8 +141,9 @@ export function Home() {
             transition={{ duration: 0.8, delay: 0.65 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Link
-              href="/colors"
+            {/* BMD Powder — unlocks nav and navigates */}
+            <button
+              onClick={handleBMDPowder}
               className="group relative h-14 px-10 bg-accent text-white font-bold flex items-center justify-center rounded-lg overflow-hidden w-full sm:w-auto text-base shadow-[0_0_30px_rgba(204,6,5,0.4)] hover:shadow-[0_0_50px_rgba(204,6,5,0.6)] transition-shadow duration-300"
             >
               <span className="relative z-10">BMD Powder</span>
@@ -141,7 +153,7 @@ export function Home() {
                 whileHover={{ x: 0 }}
                 transition={{ duration: 0.3 }}
               />
-            </Link>
+            </button>
 
             <Link
               href="/try"
