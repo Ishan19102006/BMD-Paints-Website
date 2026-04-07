@@ -1,7 +1,7 @@
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, Star, Award, TrendingUp } from "lucide-react";
-import { useRef, useEffect, useState } from "react";
+import { useRef } from "react";
 
 function FloatingParticle({ color, index }: { color: string; index: number }) {
   const randomX = (Math.random() - 0.5) * 200;
@@ -47,13 +47,6 @@ export function Home() {
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
-  const colorWords = ["Durability.", "Precision.", "Brilliance.", "Strength."];
-  const [wordIndex, setWordIndex] = useState(0);
-  useEffect(() => {
-    const interval = setInterval(() => setWordIndex(i => (i + 1) % colorWords.length), 2500);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -117,35 +110,17 @@ export function Home() {
             transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="text-[clamp(2.8rem,8vw,6.5rem)] font-display font-black text-white leading-[1.05] tracking-tight mb-4"
           >
-            Engineered for
+            BMD POWDER PAINTS
           </motion.h1>
 
-          {/* Animated cycling word */}
-          <div className="h-[clamp(3rem,9vw,7rem)] flex items-center justify-center mb-6 overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={wordIndex}
-                initial={{ y: 60, opacity: 0, filter: "blur(8px)" }}
-                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                exit={{ y: -60, opacity: 0, filter: "blur(8px)" }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="block text-[clamp(2.8rem,9vw,7rem)] font-display font-black text-transparent bg-clip-text leading-[1.05]"
-                style={{
-                  backgroundImage: "linear-gradient(135deg, #CC0605 0%, #FF4B4B 50%, #FF8080 100%)",
-                }}
-              >
-                {colorWords[wordIndex]}
-              </motion.span>
-            </AnimatePresence>
-          </div>
-
+          {/* Subheading */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
             className="text-[clamp(1rem,2.5vw,1.25rem)] text-white/80 mb-12 max-w-2xl mx-auto font-black leading-relaxed tracking-wide"
           >
-            By BMD
+            One Solution for all types of Powder and Industrial paints
           </motion.p>
 
           {/* CTA Buttons */}
@@ -157,10 +132,9 @@ export function Home() {
           >
             <Link
               href="/colors"
-              data-testid="button-explore-colors"
               className="group relative h-14 px-10 bg-accent text-white font-bold flex items-center justify-center rounded-lg overflow-hidden w-full sm:w-auto text-base shadow-[0_0_30px_rgba(204,6,5,0.4)] hover:shadow-[0_0_50px_rgba(204,6,5,0.6)] transition-shadow duration-300"
             >
-              <span className="relative z-10">Explore Colors</span>
+              <span className="relative z-10">BMD Powder</span>
               <motion.div
                 className="absolute inset-0 bg-red-700"
                 initial={{ x: "-100%" }}
@@ -171,10 +145,9 @@ export function Home() {
 
             <Link
               href="/try"
-              data-testid="button-try-visualizer"
               className="group h-14 px-10 bg-white/8 backdrop-blur-lg text-white border border-white/20 font-bold flex items-center justify-center rounded-lg hover:bg-white/15 hover:border-white/35 transition-all duration-300 w-full sm:w-auto text-base gap-2"
             >
-              Try On Visualizer
+              BMD Liquid Paint
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>

@@ -101,51 +101,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="bg-primary text-primary-foreground py-16 border-t border-sidebar-border mt-auto">
-        <div className="container mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
-          <div className="col-span-1 md:col-span-2">
-            <Link href="/" className="inline-flex mb-6">
-              <img
-                src={`${import.meta.env.BASE_URL}logo.jpeg`}
-                alt="BMD Powder Paints"
-                className="h-14 w-auto object-contain rounded-lg bg-white px-2 py-1"
-              />
-            </Link>
-            <p className="text-white/60 max-w-sm text-sm leading-relaxed">
-              India's premium powder coating solution for metals. Engineered for durability, built for beauty. Elevating industrial craftsmanship with vibrant color science.
-            </p>
-          </div>
-          <div>
-            <h4 className="font-display font-semibold mb-6 text-white">Quick Links</h4>
-            <ul className="space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/60 hover:text-white transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-display font-semibold mb-6 text-white">Contact</h4>
-            <ul className="space-y-3 text-sm text-white/60">
-              <li>G-64, MIDC, Ambad</li>
-              <li>Nashik, Maharashtra - 422010</li>
-              <li className="pt-2">info@bmdpaints.com</li>
-              <li>+91 9607942087</li>
-            </ul>
-          </div>
-        </div>
-        <div className="container mx-auto px-4 md:px-8 mt-16 pt-8 border-t border-white/10 text-sm text-white/40 flex flex-col md:flex-row justify-between items-center">
-          <p>© {new Date().getFullYear()} BMD Powder Paints. All rights reserved.</p>
-          <div className="flex gap-4 mt-4 md:mt-0">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-          </div>
-        </div>
-      </footer>
-
       <Chatbot />
     </div>
   );
