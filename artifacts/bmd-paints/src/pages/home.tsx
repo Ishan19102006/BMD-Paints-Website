@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link, useLocation } from "wouter";
-import { ArrowRight, Star, Award, TrendingUp } from "lucide-react";
+import { Star, Award, TrendingUp } from "lucide-react";
 import { useRef } from "react";
 import { useApp } from "@/hooks/use-app";
 
@@ -144,7 +144,7 @@ export function Home() {
             {/* BMD Powder — unlocks nav and navigates */}
             <button
               onClick={handleBMDPowder}
-              className="group relative h-14 px-10 bg-accent text-white font-bold flex items-center justify-center rounded-lg overflow-hidden w-full sm:w-auto text-base shadow-[0_0_30px_rgba(204,6,5,0.4)] hover:shadow-[0_0_50px_rgba(204,6,5,0.6)] transition-shadow duration-300"
+              className="group relative h-14 w-full sm:w-52 bg-accent text-white font-bold flex items-center justify-center rounded-lg overflow-hidden text-base shadow-[0_0_30px_rgba(204,6,5,0.4)] hover:shadow-[0_0_50px_rgba(204,6,5,0.6)] transition-shadow duration-300"
             >
               <span className="relative z-10">BMD Powder</span>
               <motion.div
@@ -157,10 +157,9 @@ export function Home() {
 
             <Link
               href="/try"
-              className="group h-14 px-10 bg-white/8 backdrop-blur-lg text-white border border-white/20 font-bold flex items-center justify-center rounded-lg hover:bg-white/15 hover:border-white/35 transition-all duration-300 w-full sm:w-auto text-base gap-2"
+              className="h-14 w-full sm:w-52 bg-white/8 backdrop-blur-lg text-white border border-white/20 font-bold flex items-center justify-center rounded-lg hover:bg-white/15 hover:border-white/35 transition-all duration-300 text-base"
             >
               BMD Liquid Paint
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>
 
@@ -179,20 +178,6 @@ export function Home() {
           </motion.div>
         </motion.div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30"
-        >
-          <span className="text-xs tracking-widest uppercase">Scroll</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-px h-8 bg-gradient-to-b from-white/30 to-transparent"
-          />
-        </motion.div>
       </section>
     </div>
   );

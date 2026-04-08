@@ -48,9 +48,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             />
           </Link>
 
-          {/* Desktop Nav — only visible after BMD Powder is clicked */}
+          {/* Desktop Nav — only visible after BMD Powder is clicked, and never on home page */}
           <AnimatePresence>
-            {navUnlocked && (
+            {navUnlocked && location !== "/" && (
               <motion.nav
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -80,9 +80,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </AnimatePresence>
 
           <div className="flex items-center gap-4">
-            {/* Cart — only visible after unlock */}
+            {/* Cart — only visible after unlock and not on home page */}
             <AnimatePresence>
-              {navUnlocked && (
+              {navUnlocked && location !== "/" && (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -101,8 +101,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               )}
             </AnimatePresence>
 
-            {/* Mobile menu button — only visible after unlock */}
-            {navUnlocked && (
+            {/* Mobile menu button — only visible after unlock and not on home page */}
+            {navUnlocked && location !== "/" && (
               <button
                 className="md:hidden p-2 text-foreground"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
