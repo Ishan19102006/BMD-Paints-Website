@@ -73,14 +73,14 @@ export function CartPage() {
                       <div className="col-span-1 md:col-span-2 flex justify-start md:justify-center">
                         <div className="flex items-center border border-border rounded-md overflow-hidden">
                           <button 
-                            onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
+                            onClick={() => updateQuantity(item.id, Math.max(10, item.quantity - 10))}
                             className="w-8 h-8 flex items-center justify-center hover:bg-muted text-primary transition-colors"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <div className="w-10 text-center text-sm font-bold">{item.quantity}</div>
+                          <div className="w-16 text-center text-sm font-bold">{item.quantity} kg</div>
                           <button 
-                            onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                            onClick={() => updateQuantity(item.id, item.quantity + 10)}
                             className="w-8 h-8 flex items-center justify-center hover:bg-muted text-primary transition-colors"
                           >
                             <Plus className="w-3 h-3" />

@@ -153,5 +153,19 @@ export const RAL_COLORS: RALColor[] = [
   { ral: "RAL 9011", name: "Graphite Black", hex: "#272D2D", category: "Whites & Blacks" },
   { ral: "RAL 9016", name: "Traffic White", hex: "#F6F6F6", category: "Whites & Blacks" },
   { ral: "RAL 9017", name: "Traffic Black", hex: "#1E2123", category: "Whites & Blacks" },
-  { ral: "RAL 9018", name: "Papyrus White", hex: "#D5CFBD", category: "Whites & Blacks" }
+  { ral: "RAL 9018", name: "Papyrus White", hex: "#D5CFBD", category: "Whites & Blacks" },
+
+  { ral: "ANT-001", name: "Antique Gold", hex: "#CFB53B", category: "Antique Shades" },
+  { ral: "ANT-002", name: "Antique Silver", hex: "#A8A9AD", category: "Antique Shades" },
+  { ral: "ANT-003", name: "Antique Copper", hex: "#B87333", category: "Antique Shades" },
+  { ral: "ANT-004", name: "Antique Bronze", hex: "#8C7853", category: "Antique Shades" },
+  { ral: "ANT-005", name: "Antique Brass", hex: "#B5A642", category: "Antique Shades" },
+
+  { ral: "HMR-001", name: "Hammer Grey", hex: "#6E7580", category: "HammerTone Shades" },
+  { ral: "HMR-002", name: "Hammer Blue", hex: "#1B4F8A", category: "HammerTone Shades" },
+  { ral: "HMR-003", name: "Hammer Green", hex: "#355E3B", category: "HammerTone Shades" },
+  { ral: "HMR-004", name: "Hammer Brown", hex: "#7B5B3A", category: "HammerTone Shades" },
+  { ral: "HMR-005", name: "Hammer Black", hex: "#1C1C1C", category: "HammerTone Shades" },
+  { ral: "HMR-006", name: "Hammer White", hex: "#F0F0F0", category: "HammerTone Shades" },
+  { ral: "HMR-007", name: "Hammer Red / Crimson", hex: "#C41230", category: "HammerTone Shades" }
 ];

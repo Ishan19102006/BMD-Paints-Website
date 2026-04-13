@@ -6,7 +6,7 @@ import { useCart } from "@/hooks/use-cart";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 
-const CATEGORIES = ["All", "Yellows", "Oranges", "Reds", "Violets", "Blues", "Greens", "Greys", "Browns", "Whites & Blacks"];
+const CATEGORIES = ["All", "Yellows", "Oranges", "Reds", "Violets", "Blues", "Greens", "Greys", "Browns", "Whites & Blacks", "Antique Shades", "HammerTone Shades"];
 
 export function ColorsPage() {
   const [search, setSearch] = useState("");
@@ -29,7 +29,7 @@ export function ColorsPage() {
     if (selectedColor) {
       addItem({
         id: `color-${selectedColor.ral}`,
-        name: `${selectedColor.ral} - ${selectedColor.name} (1kg)`,
+        name: `${selectedColor.ral} - ${selectedColor.name}`,
         price: 450,
         type: "color",
         colorHex: selectedColor.hex,
@@ -116,7 +116,7 @@ export function ColorsPage() {
                       style={{ backgroundColor: color.hex }}
                     />
                     <div className="p-4">
-                      <div className="text-xs text-muted-foreground font-mono mb-1">{color.ral}</div>
+                      <div className="text-sm text-muted-foreground font-mono font-bold mb-1">{color.ral}</div>
                       <h3 className="font-bold text-primary leading-tight line-clamp-1">{color.name}</h3>
                     </div>
                   </motion.div>
@@ -182,10 +182,6 @@ export function ColorsPage() {
                     <h4 className="font-semibold text-primary mb-1">Applications</h4>
                     <p className="text-sm text-muted-foreground">Architectural aluminum, automotive parts, industrial machinery, and outdoor furniture.</p>
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-primary mb-1">Base Price</h4>
-                    <p className="text-sm text-muted-foreground">₹450 per kg (Minimum order: 1kg)</p>
-                  </div>
                 </div>
 
                 <div className="mt-auto flex flex-col gap-3">
@@ -193,7 +189,7 @@ export function ColorsPage() {
                     onClick={handleAddToCart}
                     className="w-full py-4 bg-primary text-white font-bold rounded-sm hover:bg-primary/90 transition-colors"
                   >
-                    Add 1kg to Cart
+                    Add 10kg to Cart
                   </button>
                   <Link 
                     href={`/try?color=${selectedColor.ral.replace(' ', '%20')}`}
