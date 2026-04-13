@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight, X } from "lucide-react";
 
 const SLIDES = [
   `${import.meta.env.BASE_URL}hero-slide-1.webp`,
@@ -11,26 +11,45 @@ const SLIDES = [
   `${import.meta.env.BASE_URL}hero-slide-5.png`,
 ];
 
+const PRODUCT_INFO = {
+  ep: {
+    title: "Epoxy Polyster (EP)",
+    description:
+      "Epoxy powder is a thermosetting powder coating made primarily from epoxy resins, curing agents, pigments, and additives, applied electrostatically to metal surfaces and cured under heat to form a durable, protective layer. It offers excellent adhesion, chemical resistance, and corrosion protection, making it ideal for industrial equipment, automotive parts, and appliances, though it's best suited for indoor use due to poor UV stability.",
+    applications: [
+      "Automotive parts",
+      "Electronics",
+      "Construction",
+      "Heavy machinery",
+      "Energy sector",
+    ],
+  },
+  pp: {
+    title: "Pure Polyster (PP)",
+    description:
+      "Pure polyester powder is a thermosetting powder coating made primarily from polyester resins, pigments, and additives, designed for electrostatic application and heat curing to form a tough, UV stable film on metal surfaces. It excels in outdoor durability, offering superior gloss retention, weather resistance, and color stability against UV rays, rain, heat, and dust, unlike epoxy which fades outdoors.",
+    applications: [
+      "Architectural",
+      "Furniture",
+      "Automotive",
+      "Recreation",
+      "Industrial",
+    ],
+  },
+};
+
 function ImageSlider() {
   const duplicated = [...SLIDES, ...SLIDES];
-
   return (
     <div className="relative w-full h-full overflow-hidden rounded-2xl">
       <motion.div
         className="flex h-full gap-4"
         style={{ width: `${duplicated.length * 360}px` }}
         animate={{ x: [`0px`, `-${SLIDES.length * 360}px`] }}
-        transition={{
-          duration: 20,
-          ease: "linear",
-          repeat: Infinity,
-        }}
+        transition={{ duration: 20, ease: "linear", repeat: Infinity }}
       >
         {duplicated.map((src, i) => (
-          <div
-            key={i}
-            className="flex-shrink-0 w-[340px] h-full rounded-xl overflow-hidden shadow-lg"
-          >
+          <div key={i} className="flex-shrink-0 w-[340px] h-full rounded-xl overflow-hidden shadow-lg">
             <img
               src={src}
               alt={`BMD Powder Coating ${(i % SLIDES.length) + 1}`}
@@ -45,6 +64,14 @@ function ImageSlider() {
 }
 
 export function ProductsPage() {
+  const [active, setActive] = useState<"ep" | "pp" | null>(null);
+
+  const handleButton = (type: "ep" | "pp") => {
+    setActive(prev => (prev === type ? null : type));
+  };
+
+  const info = active ? PRODUCT_INFO[active] : null;
+
   return (
     <div className="min-h-screen bg-gray-100">
       {/* Hero section */}
@@ -83,28 +110,40 @@ export function ProductsPage() {
             for 20+ years.
           </motion.p>
 
-          {/* Product type buttons — vertical stack */}
+          {/* Product type buttons — vertical */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col gap-4 max-w-xs"
           >
-            <Link
-              href="/colors"
-              className="group flex items-center justify-between px-6 py-4 bg-black text-white font-bold rounded-xl hover:bg-gray-900 transition-all duration-200 shadow-md hover:shadow-xl hover:-translate-y-0.5"
+            <button
+              onClick={() => handleButton("ep")}
+              className={`group flex items-center justify-between px-6 py-4 font-bold rounded-xl transition-all duration-200 shadow-md hover:shadow-xl hover:-translate-y-0.5 ${
+                active === "ep"
+                  ? "bg-accent text-white border-2 border-accent"
+                  : "bg-black text-white hover:bg-gray-900"
+              }`}
             >
               <span className="text-base">Epoxy Polyster (EP)</span>
-              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+              <ChevronRight
+                className={`w-5 h-5 transition-transform ${active === "ep" ? "rotate-90" : "group-hover:translate-x-1"}`}
+              />
+            </button>
 
-            <Link
-              href="/colors"
-              className="group flex items-center justify-between px-6 py-4 bg-white text-black font-bold rounded-xl border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+            <button
+              onClick={() => handleButton("pp")}
+              className={`group flex items-center justify-between px-6 py-4 font-bold rounded-xl border-2 transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 ${
+                active === "pp"
+                  ? "bg-accent text-white border-accent"
+                  : "bg-white text-black border-gray-300 hover:border-black hover:bg-gray-50"
+              }`}
             >
               <span className="text-base">Pure Polyster (PP)</span>
-              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+              <ChevronRight
+                className={`w-5 h-5 transition-transform ${active === "pp" ? "rotate-90" : "group-hover:translate-x-1"}`}
+              />
+            </button>
           </motion.div>
 
           {/* Stats row */}
@@ -131,14 +170,68 @@ export function ProductsPage() {
           </motion.div>
         </div>
 
-        {/* RIGHT — sliding images */}
+        {/* RIGHT — sliding images + info overlay */}
         <motion.div
           initial={{ opacity: 0, x: 60 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="w-full lg:w-[58%] bg-gray-200 flex items-center py-10 lg:py-0 px-4 lg:px-8 min-h-[400px] lg:min-h-0"
+          className="relative w-full lg:w-[58%] bg-gray-200 flex items-center py-10 lg:py-0 px-4 lg:px-8 min-h-[400px] lg:min-h-0 overflow-hidden"
         >
+          {/* Continuously sliding images */}
           <ImageSlider />
+
+          {/* Semi-transparent info overlay */}
+          <AnimatePresence mode="wait">
+            {info && (
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 40 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="absolute inset-4 lg:inset-6 rounded-2xl bg-gray-900/80 backdrop-blur-md flex flex-col justify-center p-8 lg:p-10"
+              >
+                {/* Close button */}
+                <button
+                  onClick={() => setActive(null)}
+                  className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+
+                <h2 className="text-2xl lg:text-3xl font-display font-black text-white mb-4 leading-tight">
+                  {info.title}
+                </h2>
+
+                <p className="text-gray-300 text-sm lg:text-base leading-relaxed mb-6">
+                  {info.description}
+                </p>
+
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">
+                    Applications
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {info.applications.map((app) => (
+                      <span
+                        key={app}
+                        className="px-3 py-1.5 bg-white/10 border border-white/20 text-white text-sm font-medium rounded-lg"
+                      >
+                        {app}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <Link
+                  href="/colors"
+                  className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-accent hover:underline"
+                >
+                  Browse {info.title} Colors <ArrowRight className="w-4 h-4" />
+                </Link>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       </section>
 
