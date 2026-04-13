@@ -23,7 +23,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans text-foreground">
 
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 w-full border-b border-gray-700 bg-gray-800">
         <div className="container mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
 
           {/* Logo — left */}
@@ -50,7 +50,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     key={link.href}
                     href={link.href}
                     className={`text-sm font-medium transition-colors hover:text-accent relative ${
-                      location === link.href ? "text-accent" : "text-muted-foreground"
+                      location === link.href ? "text-accent" : "text-gray-300"
                     }`}
                   >
                     {link.label}
@@ -73,15 +73,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div className="hidden sm:flex items-center gap-5">
               <a
                 href="mailto:info@bmdpaints.com"
-                className="flex items-center gap-1.5 text-sm font-bold text-foreground hover:text-accent transition-colors whitespace-nowrap"
+                className="flex items-center gap-1.5 text-sm font-bold text-white hover:text-accent transition-colors whitespace-nowrap"
               >
                 <Mail className="w-4 h-4 flex-shrink-0" />
                 info@bmdpaints.com
               </a>
-              <span className="w-px h-4 bg-border" />
+              <span className="w-px h-4 bg-gray-500" />
               <a
                 href="tel:+919607942087"
-                className="flex items-center gap-1.5 text-sm font-bold text-foreground hover:text-accent transition-colors whitespace-nowrap"
+                className="flex items-center gap-1.5 text-sm font-bold text-white hover:text-accent transition-colors whitespace-nowrap"
               >
                 <Phone className="w-4 h-4 flex-shrink-0" />
                 +91 9607942087
@@ -97,7 +97,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   exit={{ opacity: 0, scale: 0.8 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <Link href="/cart" className="relative p-2 text-muted-foreground hover:text-primary transition-colors">
+                  <Link href="/cart" className="relative p-2 text-gray-300 hover:text-white transition-colors">
                     <ShoppingCart className="w-6 h-6" />
                     {cartCount > 0 && (
                       <span className="absolute top-0 right-0 w-5 h-5 bg-accent text-accent-foreground rounded-full text-[10px] font-bold flex items-center justify-center">
@@ -112,7 +112,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {/* Mobile menu button — only visible after unlock and not on home page */}
             {navUnlocked && location !== "/" && (
               <button
-                className="md:hidden p-2 text-foreground"
+                className="md:hidden p-2 text-white"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
                 {isMobileMenuOpen ? <X /> : <Menu />}

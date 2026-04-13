@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
-import { Star, Award, TrendingUp, ChevronRight } from "lucide-react";
+import { Star, TrendingUp, ChevronRight } from "lucide-react";
 import { useApp } from "@/hooks/use-app";
 
 export function Home() {
@@ -44,7 +44,7 @@ export function Home() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="flex justify-center mb-8"
           >
-            <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-black/8 text-black/60 border border-black/15 text-xs font-semibold tracking-widest uppercase">
+            <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-black/8 text-black/60 border border-black/15 text-xs font-black tracking-widest uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
               India's Premier Powder Coating
             </span>
@@ -105,10 +105,6 @@ export function Home() {
           >
             <span className="flex items-center gap-1.5">
               <Star className="w-3 h-3 text-yellow-500/70 fill-yellow-500/70" /> ISO 9001 Certified
-            </span>
-            <span className="w-px h-4 bg-black/15" />
-            <span className="flex items-center gap-1.5">
-              <Award className="w-3 h-3 text-accent/70" /> 20+ Years Excellence
             </span>
             <span className="w-px h-4 bg-black/15" />
             <span className="flex items-center gap-1.5">
