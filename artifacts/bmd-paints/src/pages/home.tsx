@@ -53,7 +53,7 @@ export function Home() {
 
   const handleBMDPowder = () => {
     unlockNav();
-    navigate("/colors");
+    navigate("/products");
   };
 
   return (

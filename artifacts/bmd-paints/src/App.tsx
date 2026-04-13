@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import { Layout } from "@/components/layout";
 import { Home } from "@/pages/home";
 import { ColorsPage } from "@/pages/colors";
+import { ProductsPage } from "@/pages/products";
 import { TryOnPage } from "@/pages/try-on";
 import { AboutPage } from "@/pages/about";
 import { CartPage } from "@/pages/cart";
@@ -18,6 +19,7 @@ function Router() {
     <Layout>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/products" component={ProductsPage} />
         <Route path="/colors" component={ColorsPage} />
         <Route path="/try" component={TryOnPage} />
         <Route path="/about" component={AboutPage} />
