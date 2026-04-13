@@ -23,30 +23,37 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans text-foreground">
 
-      {/* ── TOP INFO BAR ── */}
-      <div className="w-full bg-white border-b border-border/60 py-1.5 px-4">
-        <div className="container mx-auto flex flex-col sm:flex-row items-center justify-center sm:justify-end gap-3 text-xs text-muted-foreground">
-          <a href="mailto:info@bmdpaints.com" className="flex items-center gap-1.5 hover:text-accent transition-colors">
-            <Mail className="w-3 h-3" />
-            info@bmdpaints.com
-          </a>
-          <span className="hidden sm:block w-px h-3 bg-border" />
-          <a href="tel:+919607942087" className="flex items-center gap-1.5 hover:text-accent transition-colors">
-            <Phone className="w-3 h-3" />
-            +91 9607942087
-          </a>
-        </div>
-      </div>
-
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
         <div className="container mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
-          <Link href="/" className="group">
-            <img
-              src={`${import.meta.env.BASE_URL}logo.jpeg`}
-              alt="BMD Powder Paints"
-              className="h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-            />
-          </Link>
+
+          {/* Logo + contact info side by side */}
+          <div className="flex items-center gap-6">
+            <Link href="/" className="group flex-shrink-0">
+              <img
+                src={`${import.meta.env.BASE_URL}logo.jpeg`}
+                alt="BMD Powder Paints"
+                className="h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </Link>
+
+            {/* Contact details — bold, larger, right of logo */}
+            <div className="hidden sm:flex flex-col gap-0.5">
+              <a
+                href="mailto:info@bmdpaints.com"
+                className="flex items-center gap-1.5 text-sm font-bold text-foreground hover:text-accent transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+                info@bmdpaints.com
+              </a>
+              <a
+                href="tel:+919607942087"
+                className="flex items-center gap-1.5 text-sm font-bold text-foreground hover:text-accent transition-colors"
+              >
+                <Phone className="w-4 h-4" />
+                +91 9607942087
+              </a>
+            </div>
+          </div>
 
           {/* Desktop Nav — only visible after BMD Powder is clicked, and never on home page */}
           <AnimatePresence>
