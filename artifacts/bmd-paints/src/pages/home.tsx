@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { Star, TrendingUp, ChevronRight } from "lucide-react";
 import { useApp } from "@/hooks/use-app";
+import { EnquiryForm } from "@/components/enquiry-form";
 
 export function Home() {
   const unlockNav = useApp((state) => state.unlockNav);
@@ -80,19 +81,19 @@ export function Home() {
             {/* BMD Powder — black solid (like Epoxy Polyster) */}
             <button
               onClick={handleBMDPowder}
-              className="group flex items-center justify-between gap-6 px-10 py-5 w-full sm:w-72 bg-black text-white font-black rounded-xl hover:bg-gray-900 transition-all duration-200 shadow-md hover:shadow-xl hover:-translate-y-0.5 text-xl"
+              className="group inline-flex items-center justify-center gap-4 px-10 py-5 w-full sm:w-[17rem] bg-black text-white font-black rounded-xl hover:bg-gray-900 transition-all duration-200 shadow-md hover:shadow-xl hover:-translate-y-0.5 text-xl whitespace-nowrap"
             >
               <span>BMD Powder</span>
-              <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+              <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform flex-shrink-0" />
             </button>
 
             {/* BMD Liquid Paint — white outline (like Pure Polyster) */}
             <Link
               href="/try"
-              className="group flex items-center justify-between gap-6 px-10 py-5 w-full sm:w-72 bg-white text-black font-black rounded-xl border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 text-xl"
+              className="group inline-flex items-center justify-center gap-4 px-10 py-5 w-full sm:w-[17rem] bg-white text-black font-black rounded-xl border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 text-xl whitespace-nowrap"
             >
               <span>BMD Liquid Paint</span>
-              <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+              <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform flex-shrink-0" />
             </Link>
           </motion.div>
 
@@ -114,6 +115,12 @@ export function Home() {
         </motion.div>
 
       </section>
+
+      {/* Enquiry form */}
+      <EnquiryForm
+        heading="Send Us an Enquiry"
+        subheading="Interested in our powder coatings? Fill in your details and we'll be in touch."
+      />
     </div>
   );
 }

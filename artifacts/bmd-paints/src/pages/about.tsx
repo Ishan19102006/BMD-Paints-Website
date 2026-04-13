@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Factory, Award, Globe, Shield } from "lucide-react";
+import { EnquiryForm } from "@/components/enquiry-form";
 
 export function AboutPage() {
   return (
@@ -105,6 +106,12 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Enquiry form */}
+      <EnquiryForm
+        heading="Get In Touch With Us"
+        subheading="Have questions or want to partner with BMD? We'd love to hear from you."
+      />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, ChevronRight, X } from "lucide-react";
+import { EnquiryForm } from "@/components/enquiry-form";
 
 const SLIDES = [
   `${import.meta.env.BASE_URL}hero-slide-1.webp`,
@@ -247,6 +248,12 @@ export function ProductsPage() {
           </Link>
         </div>
       </section>
+
+      {/* Enquiry form */}
+      <EnquiryForm
+        heading="Request a Product Enquiry"
+        subheading="Tell us about your coating requirements and our experts will assist you."
+      />
     </div>
   );
 }
