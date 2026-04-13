@@ -8,10 +8,13 @@ import { useToast } from "@/hooks/use-toast";
 
 const CATEGORIES = ["All", "Yellows", "Oranges", "Reds", "Violets", "Blues", "Greens", "Greys", "Browns", "Whites & Blacks", "Antique Shades", "HammerTone Shades"];
 
+const TEXTURES = ["Glossy", "Semi Glossy", "Matte", "Structure", "Hammer Tone", "Antique Shade"];
+
 export function ColorsPage() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedColor, setSelectedColor] = useState<RALColor | null>(null);
+  const [selectedTexture, setSelectedTexture] = useState("");
   const { addItem } = useCart();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
@@ -26,20 +29,21 @@ export function ColorsPage() {
   }, [search, activeCategory]);
 
   const handleAddToCart = () => {
-    if (selectedColor) {
+    if (selectedColor && selectedTexture) {
       addItem({
-        id: `color-${selectedColor.ral}`,
-        name: `${selectedColor.ral} - ${selectedColor.name}`,
-        price: 450,
+        id: `color-${selectedColor.ral}-${selectedTexture}`,
+        name: `${selectedColor.ral} - ${selectedColor.name} (${selectedTexture})`,
+        price: 0,
         type: "color",
         colorHex: selectedColor.hex,
         ral: selectedColor.ral
       });
       toast({
         title: "Added to Cart",
-        description: `${selectedColor.ral} has been added to your cart.`,
+        description: `${selectedColor.ral} — ${selectedTexture} has been added to your cart.`,
       });
       setSelectedColor(null);
+      setSelectedTexture("");
     }
   };
 
@@ -139,7 +143,7 @@ export function ColorsPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setSelectedColor(null)}
+              onClick={() => { setSelectedColor(null); setSelectedTexture(""); }}
               className="fixed inset-0 bg-black/60 z-50 backdrop-blur-sm"
             />
             <motion.div 
@@ -154,7 +158,7 @@ export function ColorsPage() {
                 style={{ backgroundColor: selectedColor.hex }}
               >
                 <button 
-                  onClick={() => setSelectedColor(null)}
+                  onClick={() => { setSelectedColor(null); setSelectedTexture(""); }}
                   className="absolute top-6 right-6 p-2 bg-black/20 hover:bg-black/40 backdrop-blur-md rounded-full text-white transition-colors"
                 >
                   <X className="w-5 h-5" />
@@ -185,9 +189,25 @@ export function ColorsPage() {
                 </div>
 
                 <div className="mt-auto flex flex-col gap-3">
+                  {/* Texture selector */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-xs font-bold text-primary/70 uppercase tracking-widest">Select Texture *</label>
+                    <select
+                      value={selectedTexture}
+                      onChange={e => setSelectedTexture(e.target.value)}
+                      className="h-11 rounded-lg border border-border px-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-accent/40 transition text-primary"
+                    >
+                      <option value="">— Choose a texture —</option>
+                      {TEXTURES.map(t => (
+                        <option key={t} value={t}>{t}</option>
+                      ))}
+                    </select>
+                  </div>
+
                   <button 
                     onClick={handleAddToCart}
-                    className="w-full py-4 bg-primary text-white font-bold rounded-sm hover:bg-primary/90 transition-colors"
+                    disabled={!selectedTexture}
+                    className="w-full py-4 bg-primary text-white font-bold rounded-sm hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Add 10kg to Cart
                   </button>

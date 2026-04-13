@@ -35,13 +35,9 @@ const INDIA_STATES = [
 ];
 
 export function CheckoutModal({ open, onClose, preloadedItems }: CheckoutModalProps) {
-  const { items: cartItems, clearCart, total } = useCart();
+  const { items: cartItems, clearCart } = useCart();
   const items = preloadedItems ?? cartItems;
-  const subtotal = preloadedItems
-    ? preloadedItems.reduce((s, i) => s + i.price * i.quantity, 0)
-    : total;
-  const gst = Math.round(subtotal * 0.18);
-  const grandTotal = subtotal + gst;
+  const totalKg = items.reduce((s, i) => s + i.quantity, 0);
 
   const [step, setStep] = useState<"form" | "success">("form");
   const [form, setForm] = useState<FormData>(INITIAL_FORM);
@@ -112,7 +108,7 @@ export function CheckoutModal({ open, onClose, preloadedItems }: CheckoutModalPr
                     {step === "success" ? "Order Confirmed!" : "Checkout"}
                   </h2>
                   {step === "form" && (
-                    <p className="text-xs text-muted-foreground mt-0.5">{items.length} item{items.length !== 1 ? "s" : ""} · ₹{grandTotal.toLocaleString()} total</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{items.length} item{items.length !== 1 ? "s" : ""} · {totalKg} kg total</p>
                   )}
                 </div>
                 <button onClick={handleClose} className="p-2 rounded-full hover:bg-muted transition-colors text-muted-foreground hover:text-primary">
@@ -121,7 +117,7 @@ export function CheckoutModal({ open, onClose, preloadedItems }: CheckoutModalPr
               </div>
 
               {step === "success" ? (
-                <SuccessView grandTotal={grandTotal} form={form} onClose={handleClose} />
+                <SuccessView form={form} onClose={handleClose} />
               ) : (
                 <div className="flex-1 overflow-y-auto">
                   <div className="flex flex-col lg:flex-row">
@@ -198,27 +194,20 @@ export function CheckoutModal({ open, onClose, preloadedItems }: CheckoutModalPr
                             )}
                             <div className="flex-1 min-w-0">
                               <p className="text-xs font-semibold text-primary truncate">{item.name}</p>
-                              <p className="text-[11px] text-muted-foreground">Qty: {item.quantity}</p>
+                              <p className="text-[11px] text-muted-foreground">{item.quantity} kg</p>
                             </div>
-                            <span className="text-xs font-bold text-primary">₹{item.price * item.quantity}</span>
                           </div>
                         ))}
                       </div>
 
                       <div className="border-t border-border mt-4 pt-4 space-y-2 text-xs">
                         <div className="flex justify-between text-muted-foreground">
-                          <span>Subtotal</span><span>₹{subtotal.toLocaleString()}</span>
-                        </div>
-                        <div className="flex justify-between text-muted-foreground">
-                          <span>GST (18%)</span><span>₹{gst.toLocaleString()}</span>
+                          <span>Total quantity</span><span className="font-semibold text-primary">{totalKg} kg</span>
                         </div>
                         <div className="flex justify-between text-muted-foreground">
                           <span>Shipping</span><span className="text-green-600 font-semibold">Free</span>
                         </div>
-                        <div className="flex justify-between font-black text-primary text-sm pt-2 border-t border-border">
-                          <span>Total</span>
-                          <span className="text-accent">₹{grandTotal.toLocaleString()}</span>
-                        </div>
+                        <p className="text-[11px] text-muted-foreground italic pt-1">Pricing will be communicated after order review.</p>
                       </div>
 
                       <motion.button
@@ -274,7 +263,7 @@ function InputField({
   );
 }
 
-function SuccessView({ grandTotal, form, onClose }: { grandTotal: number; form: FormData; onClose: () => void }) {
+function SuccessView({ form, onClose }: { form: FormData; onClose: () => void }) {
   const orderId = `BMD-${Date.now().toString().slice(-7)}`;
   return (
     <div className="flex-1 flex flex-col items-center justify-center py-16 px-8 text-center">
@@ -300,10 +289,6 @@ function SuccessView({ grandTotal, form, onClose }: { grandTotal: number; form: 
             <span className="font-mono font-bold text-primary">{orderId}</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-muted-foreground">Amount Paid</span>
-            <span className="font-bold text-accent">₹{grandTotal.toLocaleString()}</span>
-          </div>
-          <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Delivery To</span>
             <span className="font-semibold text-primary text-right max-w-[60%]">{form.city}, {form.state} - {form.pincode}</span>
           </div>
@@ -311,6 +296,10 @@ function SuccessView({ grandTotal, form, onClose }: { grandTotal: number; form: 
             <span className="text-muted-foreground">Est. Delivery</span>
             <span className="font-semibold text-green-600">3–5 Business Days</span>
           </div>
+        </div>
+
+        <div className="bg-accent/10 border border-accent/20 rounded-xl px-6 py-4 mb-6 max-w-sm mx-auto">
+          <p className="text-sm font-semibold text-accent">You will soon be updated regarding your order.</p>
         </div>
 
         <button

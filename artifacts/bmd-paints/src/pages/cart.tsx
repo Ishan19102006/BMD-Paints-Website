@@ -7,9 +7,7 @@ import { CheckoutModal } from "@/components/checkout-modal";
 export function CartPage() {
   const { items, removeItem, updateQuantity } = useCart();
   const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const total = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const gst = Math.round(total * 0.18);
-  const grandTotal = total + gst;
+  const totalKg = items.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
     <>
@@ -41,16 +39,14 @@ export function CartPage() {
             <div className="flex-1">
               <div className="bg-white rounded-xl border border-border overflow-hidden">
                 <div className="hidden md:grid grid-cols-12 gap-4 p-6 bg-muted/50 border-b border-border text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-                  <div className="col-span-6">Product</div>
-                  <div className="col-span-2 text-center">Price</div>
-                  <div className="col-span-2 text-center">Quantity</div>
-                  <div className="col-span-2 text-right">Total</div>
+                  <div className="col-span-8">Product</div>
+                  <div className="col-span-4 text-center">Quantity (kg)</div>
                 </div>
 
                 <div className="divide-y divide-border">
                   {items.map((item) => (
                     <div key={item.id} className="p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                      <div className="col-span-1 md:col-span-6 flex items-center gap-4">
+                      <div className="col-span-1 md:col-span-8 flex items-center gap-4">
                         {item.type === "color" && item.colorHex ? (
                           <div className="w-16 h-16 rounded shadow-inner border" style={{ backgroundColor: item.colorHex }} />
                         ) : (
@@ -66,11 +62,7 @@ export function CartPage() {
                         </div>
                       </div>
                       
-                      <div className="col-span-1 md:col-span-2 text-left md:text-center font-semibold text-primary">
-                        ₹{item.price}
-                      </div>
-
-                      <div className="col-span-1 md:col-span-2 flex justify-start md:justify-center">
+                      <div className="col-span-1 md:col-span-4 flex justify-start md:justify-center items-center gap-3">
                         <div className="flex items-center border border-border rounded-md overflow-hidden">
                           <button 
                             onClick={() => updateQuantity(item.id, Math.max(10, item.quantity - 10))}
@@ -86,19 +78,12 @@ export function CartPage() {
                             <Plus className="w-3 h-3" />
                           </button>
                         </div>
-                      </div>
-
-                      <div className="col-span-1 md:col-span-2 flex justify-between md:justify-end items-center">
-                        <span className="font-bold text-primary md:hidden">Total: </span>
-                        <div className="flex items-center gap-4">
-                          <span className="font-bold text-primary">₹{item.price * item.quantity}</span>
-                          <button 
-                            onClick={() => removeItem(item.id)}
-                            className="p-2 text-muted-foreground hover:text-accent transition-colors"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
+                        <button 
+                          onClick={() => removeItem(item.id)}
+                          className="p-2 text-muted-foreground hover:text-accent transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       </div>
                     </div>
                   ))}
@@ -111,26 +96,23 @@ export function CartPage() {
               <div className="bg-white rounded-xl border border-border p-8 sticky top-28">
                 <h2 className="text-2xl font-display font-bold text-primary mb-6">Order Summary</h2>
                 
-                <div className="space-y-4 mb-6 text-sm">
-                  <div className="flex justify-between text-muted-foreground">
-                    <span>Subtotal ({items.reduce((a, i) => a + i.quantity, 0)} items)</span>
-                    <span className="text-primary font-semibold">₹{total.toLocaleString()}</span>
+                <div className="space-y-2 mb-6 text-sm text-muted-foreground">
+                  <div className="flex justify-between">
+                    <span>Total items</span>
+                    <span className="font-semibold text-primary">{items.length}</span>
                   </div>
-                  <div className="flex justify-between text-muted-foreground">
+                  <div className="flex justify-between">
+                    <span>Total quantity</span>
+                    <span className="font-semibold text-primary">{totalKg} kg</span>
+                  </div>
+                  <div className="flex justify-between">
                     <span>Shipping</span>
                     <span className="text-green-600 font-semibold">Free</span>
                   </div>
-                  <div className="flex justify-between text-muted-foreground">
-                    <span>GST (18%)</span>
-                    <span className="text-primary font-semibold">₹{gst.toLocaleString()}</span>
-                  </div>
                 </div>
 
-                <div className="border-t border-border pt-6 mb-8">
-                  <div className="flex justify-between items-end">
-                    <span className="font-bold text-primary">Total (incl. GST)</span>
-                    <span className="text-3xl font-display font-bold text-accent">₹{grandTotal.toLocaleString()}</span>
-                  </div>
+                <div className="border-t border-border pt-4 mb-8">
+                  <p className="text-xs text-muted-foreground italic">Pricing will be communicated to you after your order is reviewed.</p>
                 </div>
 
                 <button
