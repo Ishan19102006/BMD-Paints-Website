@@ -15,7 +15,20 @@ export function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* ── HERO ── */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center bg-gray-100">
+      <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gray-100">
+
+        {/* Animated video background */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+          src={`${import.meta.env.BASE_URL}home-bg.mp4`}
+        />
+
+        {/* Light overlay so text stays legible over animation */}
+        <div className="absolute inset-0 bg-gray-100/65 pointer-events-none" />
 
         {/* Hero Content */}
         <motion.div
@@ -62,24 +75,24 @@ export function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.65 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-6"
+            className="flex flex-col sm:flex-row items-center justify-center gap-10"
           >
             {/* BMD Powder — black solid (like Epoxy Polyster) */}
             <button
               onClick={handleBMDPowder}
-              className="group flex items-center justify-between gap-4 px-8 py-4 w-full sm:w-60 bg-black text-white font-bold rounded-xl hover:bg-gray-900 transition-all duration-200 shadow-md hover:shadow-xl hover:-translate-y-0.5 text-base"
+              className="group flex items-center justify-between gap-6 px-10 py-5 w-full sm:w-72 bg-black text-white font-black rounded-xl hover:bg-gray-900 transition-all duration-200 shadow-md hover:shadow-xl hover:-translate-y-0.5 text-xl"
             >
               <span>BMD Powder</span>
-              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
             </button>
 
             {/* BMD Liquid Paint — white outline (like Pure Polyster) */}
             <Link
               href="/try"
-              className="group flex items-center justify-between gap-4 px-8 py-4 w-full sm:w-60 bg-white text-black font-bold rounded-xl border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 text-base"
+              className="group flex items-center justify-between gap-6 px-10 py-5 w-full sm:w-72 bg-white text-black font-black rounded-xl border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 text-xl"
             >
               <span>BMD Liquid Paint</span>
-              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>
 
