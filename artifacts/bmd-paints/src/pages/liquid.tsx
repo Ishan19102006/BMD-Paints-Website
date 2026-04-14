@@ -50,7 +50,7 @@ export function LiquidPage() {
     <div className="min-h-screen bg-gray-100">
 
       {/* ── HERO — same layout as BMD Powder products page ── */}
-      <section className="min-h-[calc(100vh-5rem)] flex flex-col lg:flex-row items-stretch">
+      <section id="liquid-hero" className="min-h-[calc(100vh-5rem)] flex flex-col lg:flex-row items-stretch">
 
         {/* LEFT — content */}
         <div className="w-full lg:w-[42%] flex flex-col justify-center px-10 lg:px-16 py-16 bg-gray-100">
@@ -123,7 +123,7 @@ export function LiquidPage() {
       {/* ── ABOUT US — exact copy ── */}
 
       {/* Hero Section */}
-      <section className="relative h-[55vh] flex items-center bg-gray-100 overflow-hidden border-t border-b border-gray-200">
+      <section id="liquid-about" className="relative h-[55vh] flex items-center bg-gray-100 overflow-hidden border-t border-b border-gray-200">
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

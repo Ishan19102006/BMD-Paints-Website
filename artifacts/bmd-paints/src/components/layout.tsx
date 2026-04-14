@@ -13,12 +13,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const navUnlocked = useApp((state) => state.navUnlocked);
 
-  const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/colors", label: "Colors" },
-    { href: "/try", label: "Visualizer" },
-    { href: "/about", label: "About Us" },
-  ];
+  const isLiquidPage = location === "/liquid";
+
+  const navLinks = isLiquidPage
+    ? [
+        { href: "#liquid-hero", label: "BMD Liquid Paint" },
+        { href: "#liquid-about", label: "About Us" },
+      ]
+    : [
+        { href: "/", label: "Home" },
+        { href: "/colors", label: "Colors" },
+        { href: "/try", label: "Visualizer" },
+        { href: "/about", label: "About Us" },
+      ];
 
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans text-foreground">
@@ -52,9 +59,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
 
-          {/* Desktop Nav — only visible after BMD Powder is clicked, and never on home page */}
+          {/* Desktop Nav */}
           <AnimatePresence>
-            {navUnlocked && location !== "/" && (
+            {(navUnlocked && location !== "/") || isLiquidPage ? (
               <motion.nav
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -63,24 +70,34 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 className="hidden md:flex items-center gap-8"
               >
                 {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`text-sm font-medium transition-colors hover:text-accent relative ${
-                      location === link.href ? "text-accent" : "text-gray-300"
-                    }`}
-                  >
-                    {link.label}
-                    {location === link.href && (
-                      <motion.div
-                        layoutId="underline"
-                        className="absolute -bottom-7 left-0 right-0 h-0.5 bg-accent"
-                      />
-                    )}
-                  </Link>
+                  isLiquidPage ? (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      className="text-sm font-medium transition-colors hover:text-accent text-gray-300"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`text-sm font-medium transition-colors hover:text-accent relative ${
+                        location === link.href ? "text-accent" : "text-gray-300"
+                      }`}
+                    >
+                      {link.label}
+                      {location === link.href && (
+                        <motion.div
+                          layoutId="underline"
+                          className="absolute -bottom-7 left-0 right-0 h-0.5 bg-accent"
+                        />
+                      )}
+                    </Link>
+                  )
                 ))}
               </motion.nav>
-            )}
+            ) : null}
           </AnimatePresence>
 
           {/* Right side — contact info + cart */}
