@@ -89,7 +89,7 @@ export function Home() {
 
             {/* BMD Liquid Paint — white outline (like Pure Polyster) */}
             <Link
-              href="/try"
+              href="/liquid"
               className="group inline-flex items-center justify-center gap-4 px-10 py-5 w-full sm:w-[17rem] bg-white text-black font-black rounded-xl border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 text-xl whitespace-nowrap"
             >
               <span>BMD Liquid Paint</span>

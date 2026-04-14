@@ -10,6 +10,7 @@ import { ColorsPage } from "@/pages/colors";
 import { ProductsPage } from "@/pages/products";
 import { TryOnPage } from "@/pages/try-on";
 import { AboutPage } from "@/pages/about";
+import { LiquidPage } from "@/pages/liquid";
 import { CartPage } from "@/pages/cart";
 
 const queryClient = new QueryClient();
@@ -23,6 +24,7 @@ function Router() {
         <Route path="/colors" component={ColorsPage} />
         <Route path="/try" component={TryOnPage} />
         <Route path="/about" component={AboutPage} />
+        <Route path="/liquid" component={LiquidPage} />
         <Route path="/cart" component={CartPage} />
         <Route component={NotFound} />
       </Switch>
