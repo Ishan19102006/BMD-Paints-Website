@@ -19,6 +19,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     ? [
         { href: "/", label: "Home" },
         { href: "#liquid-hero", label: "BMD Liquid Paint" },
+        { href: "/about", label: "About Us" },
       ]
     : [
         { href: "/", label: "Home" },
