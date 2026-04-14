@@ -17,8 +17,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   const navLinks = isLiquidPage
     ? [
+        { href: "/", label: "Home" },
         { href: "#liquid-hero", label: "BMD Liquid Paint" },
-        { href: "#liquid-about", label: "About Us" },
       ]
     : [
         { href: "/", label: "Home" },
