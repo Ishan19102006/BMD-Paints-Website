@@ -122,9 +122,9 @@ export function LiquidPage() {
           initial={{ opacity: 0, x: 60 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="w-full lg:w-[58%] bg-gray-200 flex items-center justify-center py-10 lg:py-8 px-6 lg:px-10 min-h-[400px] lg:min-h-0 overflow-hidden"
+          className="w-full lg:w-[58%] bg-gray-200 flex items-center justify-center py-6 lg:py-6 px-4 lg:px-6 min-h-[400px] lg:min-h-0 overflow-hidden"
         >
-          <div className="w-full h-[420px] lg:h-[560px]">
+          <div className="w-full" style={{ height: "70vh" }}>
             <VerticalFlipSlider />
           </div>
         </motion.div>
