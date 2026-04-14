@@ -32,8 +32,10 @@ export function AboutPage() {
             >
               About BMD Powder Paints
             </motion.span>
-            <h1 className="text-5xl md:text-7xl font-display font-black text-black mb-6 leading-tight">
-              The Art of <span className="text-accent">Industrial</span> Protection.
+            <h1 className="text-4xl lg:text-5xl font-display font-black text-black leading-tight mb-6">
+              The Art of Industrial
+              <br />
+              Protection.
             </h1>
             <p className="text-xl text-gray-600 font-medium leading-relaxed">
               BMD Powder Paints has revolutionized the Indian metal coating industry through relentless chemical innovation and an unwavering commitment to color perfection.
