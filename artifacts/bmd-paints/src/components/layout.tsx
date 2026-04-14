@@ -26,16 +26,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-50 w-full border-b border-gray-700 bg-gray-800">
         <div className="container mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
 
-          {/* Logo — left */}
-          <Link href="/" className="group flex-shrink-0">
-            <div className="bg-white rounded-lg px-4 py-2 shadow group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-              <img
-                src={`${import.meta.env.BASE_URL}logo.jpeg`}
-                alt="BMD Powder Paints"
-                className="h-12 w-auto object-contain block"
-                style={{ filter: "brightness(1.15) contrast(0.85)" }}
-              />
-            </div>
+          {/* Logo — left, text only on dark ribbon */}
+          <Link href="/" className="group flex-shrink-0 flex flex-col items-center leading-none group-hover:opacity-90 transition-opacity">
+            <span
+              className="text-3xl font-display font-black tracking-wide"
+              style={{
+                backgroundImage: "linear-gradient(135deg, #7B5C00 0%, #D4A017 25%, #F5D060 50%, #D4A017 75%, #7B5C00 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              BMD
+            </span>
+            <span
+              className="text-[10px] font-black tracking-[0.25em] uppercase"
+              style={{
+                backgroundImage: "linear-gradient(135deg, #7B5C00 0%, #D4A017 25%, #F5D060 50%, #D4A017 75%, #7B5C00 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              Powder Paints
+            </span>
           </Link>
 
           {/* Desktop Nav — only visible after BMD Powder is clicked, and never on home page */}
