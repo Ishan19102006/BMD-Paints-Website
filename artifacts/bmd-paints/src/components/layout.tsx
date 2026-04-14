@@ -28,11 +28,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Logo — left */}
           <Link href="/" className="group flex-shrink-0">
-            <img
-              src={`${import.meta.env.BASE_URL}logo.jpeg`}
-              alt="BMD Powder Paints"
-              className="h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-            />
+            <div className="bg-white rounded-lg px-4 py-2 shadow group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+              <img
+                src={`${import.meta.env.BASE_URL}logo.jpeg`}
+                alt="BMD Powder Paints"
+                className="h-12 w-auto object-contain block"
+                style={{ filter: "brightness(1.15) contrast(0.85)" }}
+              />
+            </div>
           </Link>
 
           {/* Desktop Nav — only visible after BMD Powder is clicked, and never on home page */}
