@@ -147,28 +147,6 @@ export function ProductsPage() {
             </button>
           </motion.div>
 
-          {/* Stats row */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-12 flex items-center gap-8 text-black"
-          >
-            <div>
-              <p className="text-2xl font-black">20+</p>
-              <p className="text-xs text-gray-500 font-medium mt-0.5">Years Experience</p>
-            </div>
-            <div className="w-px h-10 bg-gray-300" />
-            <div>
-              <p className="text-2xl font-black">500+</p>
-              <p className="text-xs text-gray-500 font-medium mt-0.5">RAL Colors</p>
-            </div>
-            <div className="w-px h-10 bg-gray-300" />
-            <div>
-              <p className="text-2xl font-black">ISO</p>
-              <p className="text-xs text-gray-500 font-medium mt-0.5">9001 Certified</p>
-            </div>
-          </motion.div>
         </div>
 
         {/* RIGHT — sliding images + info overlay */}

@@ -176,7 +176,7 @@ export function LiquidPage() {
           </motion.div>
         </div>
 
-        {/* Semi-transparent info overlay — same style as EP/PP */}
+        {/* Semi-transparent info overlay — right side only, same as EP/PP */}
         <AnimatePresence mode="wait">
           {info && (
             <motion.div
@@ -185,7 +185,8 @@ export function LiquidPage() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 40 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
-              className="absolute inset-4 lg:inset-6 z-30 rounded-2xl bg-gray-900/85 backdrop-blur-md flex flex-col justify-center p-8 lg:p-12"
+              className="absolute top-4 bottom-4 right-4 z-30 rounded-2xl bg-gray-900/85 backdrop-blur-md flex flex-col justify-center p-8 lg:p-10"
+              style={{ left: "44%" }}
             >
               {/* Close button */}
               <button
