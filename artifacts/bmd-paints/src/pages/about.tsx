@@ -3,13 +3,13 @@ import { Factory, Award, Globe, Shield, Mail, MapPin } from "lucide-react";
 import { EnquiryForm } from "@/components/enquiry-form";
 
 const BMD_EMAILS = [
-  { dept: "General Info", email: "info@bmdpowderpaints.com" },
   { dept: "Sales", email: "sales@bmdpowderpaints.com" },
-  { dept: "Orders", email: "orders@bmdpowderpaints.com" },
-  { dept: "Customer Support", email: "support@bmdpowderpaints.com" },
-  { dept: "Quality Assurance", email: "quality@bmdpowderpaints.com" },
-  { dept: "Accounts & Finance", email: "accounts@bmdpowderpaints.com" },
-  { dept: "Human Resources", email: "hr@bmdpowderpaints.com" },
+  { dept: "Purchase", email: "purchase@bmdpowderpaints.com" },
+  { dept: "General Info", email: "info@bmdpowderpaints.com" },
+  { dept: "Nitin Sonawane", email: "nitinsonawane@bmdpowderpaints.com" },
+  { dept: "Pranav Shirsat", email: "pranavshirsat@bmdpowderpaints.com" },
+  { dept: "D S Bhise", email: "dsbhise@bmdpowderpaints.com" },
+  { dept: "Accounts", email: "account@bmdpowderpaints.com" },
 ];
 
 export function AboutPage() {
