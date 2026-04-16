@@ -169,6 +169,59 @@ export function AboutPage() {
         </div>
       </section>
 
+      {/* Corporate Presentation PDF */}
+      <section className="py-20 bg-gray-100 border-t border-gray-200">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-10"
+          >
+            <span className="inline-block text-xs font-black tracking-widest uppercase text-gray-500 border border-gray-300 px-3 py-1 rounded-full mb-4">
+              Company Profile
+            </span>
+            <h2 className="text-4xl font-display font-black text-black mb-3">Corporate Presentation</h2>
+            <p className="text-gray-500 max-w-xl mx-auto text-base">
+              Learn more about BMD Powder Paints — our vision, mission, product portfolio, and why leading manufacturers trust us.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="max-w-5xl mx-auto"
+          >
+            {/* PDF Embed */}
+            <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-lg bg-white">
+              <iframe
+                src={`${import.meta.env.BASE_URL}BMD_Corporate_Presentation.pdf`}
+                width="100%"
+                height="600"
+                style={{ border: 0 }}
+                title="BMD Corporate Presentation"
+              />
+            </div>
+
+            {/* Download button */}
+            <div className="mt-6 flex justify-center">
+              <a
+                href={`${import.meta.env.BASE_URL}BMD_Corporate_Presentation.pdf`}
+                download="BMD_Corporate_Presentation.pdf"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-black text-white font-bold rounded-xl hover:bg-gray-900 transition-all duration-200 shadow-md hover:shadow-xl hover:-translate-y-0.5"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download Presentation
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Committed to Quality */}
       <section className="py-20 bg-gray-800 text-white text-center">
         <div className="container mx-auto px-4 max-w-3xl">
